@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avadhesh Gupta | Full Stack Engineer</title>
+  <meta name="claude:search" content="Personal portfolio website for a full stack engineer. Visitors read a large intro with rotating role titles, about, direction, skills, an experience timeline, education and a a small contact form plus GitHub, LinkedIn, Instagram, WhatsApp and email links. Minimal near-black design with clean sans-serif headings, pill navigation and buttons, a scrolling strip of technology logos, a flickering pixel grid background and a dark/light switch. Also known as a developer portfolio or personal homepage." />
+  <meta name="description" content="Avadhesh Gupta, full stack engineer in Mumbai with 7 years in Java, Spring Boot, Microservices, Spark and AWS, learning React and aiming for Tech Lead and AI engineering roles." />
+  <meta property="og:title" content="Avadhesh Gupta | Full Stack Engineer" />
+  <meta property="og:description" content="Java, Spring Boot, Microservices, Apache Spark and AWS. Growing into Tech Lead and AI engineering." />
+  <meta property="og:image" content="profile.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b0b0c'/%3E%3Ctext x='32' y='41' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f4f4f5' letter-spacing='-1'%3EAG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #131315;
+      --surface-2: #1a1a1d;
+      --line: #262629;
+      --text: #f4f4f5;
+      --ink: #b9b9c0;
+      --muted: #7c7c85;
+      --pill: #f4f4f5;
+      --pill-ink: #0b0b0c;
+      --pixel: 255, 255, 255;
+      --glow: rgba(255, 255, 255, .06);
+      --head: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      --body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-2: #efefec;
+      --line: #e2e2de;
+      --text: #111113;
+      --ink: #45454c;
+      --muted: #74747c;
+      --pill: #111113;
+      --pill-ink: #ffffff;
+      --pixel: 0, 0, 0;
+      --glow: rgba(0, 0, 0, .04);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { font: 16px/1.65 var(--body); background: var(--bg); color: var(--text); overflow-x: clip; transition: background-color .3s ease, color .3s ease; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    #pixels { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, transparent 40%, var(--bg) 100%); }
+    header, main, footer { position: relative; z-index: 1; }
+
+    /* Floating pill nav */
+    header { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 12px; }
+    .navpill {
+      display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 78%, transparent); border: 1px solid var(--line);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      max-width: 100%;
+    }
+    .ag-logo {
+      width: 36px; height: 36px; flex: none; margin-right: 4px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--pill); color: var(--pill-ink); font-family: var(--head); font-weight: 700; font-size: .9rem; letter-spacing: -.04em;
+      transition: transform .3s ease;
+    }
+    .ag-logo:hover { transform: rotate(-12deg) scale(1.06); }
+    .navlinks { display: flex; gap: 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+    .navlinks::-webkit-scrollbar { display: none; }
+    .navlinks a { display: block; padding: 8px 14px; border-radius: 999px; font-size: .88rem; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s; }
+    .navlinks a:hover, .navlinks a.active { background: var(--surface-2); color: var(--text); }
+    .icon-btn { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+    .icon-btn svg { width: 17px; height: 17px; fill: currentColor; }
+    .theme-btn .sun { display: none; }
+    :root[data-theme="light"] .theme-btn .sun { display: block; }
+    :root[data-theme="light"] .theme-btn .moon { display: none; }
+    .menu-btn { display: none; }
+    .pill-mail { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 8px 14px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); font-size: .86rem; font-weight: 600; }
+    .pill-mail svg { width: 15px; height: 15px; fill: currentColor; }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    /* Hero */
+    .hero { padding: 52px 0 28px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .hello { color: var(--muted); font-size: .95rem; margin-bottom: 14px; }
+    h1 { font-family: var(--head); font-weight: 600; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.035em; }
+    .rotator { display: inline-grid; vertical-align: bottom; }
+    .rotator span { grid-area: 1 / 1; opacity: 0; transform: translateY(40%); filter: blur(6px); transition: opacity .6s ease, transform .6s ease, filter .6s ease; white-space: nowrap; }
+    .rotator span.on { opacity: 1; transform: none; filter: none; }
+    .rotator span.off { opacity: 0; transform: translateY(-40%); filter: blur(6px); }
+    .sub { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink); margin: 20px 0 28px; max-width: 34ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px;
+      font-size: .93rem; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      cursor: pointer; font-family: var(--body); transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--muted); }
+    .btn.solid { background: var(--pill); color: var(--pill-ink); border-color: var(--pill); font-weight: 600; }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .btn .arr { transition: transform .2s ease; }
+    .btn:hover .arr { transform: translate(2px, -2px); }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 28px; font-size: .85rem; color: var(--muted); }
+    .meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: .7; }
+
+    .photo-card { width: 100%; max-width: 360px; justify-self: end; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 5; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform: scale(1.02); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .photo-card:hover img { transform: scale(1.07); }
+    .photo-card .tagline {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 16px; background: rgba(11, 11, 12, .55); color: #f4f4f5;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12);
+    }
+    .tagline b { font-weight: 600; font-size: .92rem; display: block; }
+    .tagline small { color: #c9c9cf; font-size: .8rem; }
+    .tagline a { width: 38px; height: 38px; flex: none; border-radius: 50%; background: #f4f4f5; color: #0b0b0c; display: grid; place-items: center; transition: transform .2s; }
+    .tagline a:hover { transform: rotate(-45deg); }
+    .tagline a svg { width: 16px; height: 16px; fill: currentColor; }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--ink); margin-bottom: 16px; padding: 6px 12px 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: ping 2s infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+
+    /* Sections */
+    section { padding: 22px 0; }
+    .label { color: var(--muted); font-size: .85rem; margin-bottom: 8px; }
+    h2 { font-family: var(--head); font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.7rem); letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 18px; }
+    .lead { color: var(--ink); font-size: 1.05rem; }
+    .lead + .lead { margin-top: 14px; }
+
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      position: relative; border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--surface); overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 60%);
+    }
+    .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--muted) 60%, var(--line)); }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-family: var(--head); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .card p { color: var(--ink); font-size: .95rem; }
+    .card .num { color: var(--muted); font-size: .8rem; margin-bottom: 18px; display: block; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: .82rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-2); }
+    .tag.learning { border-style: dashed; background: transparent; }
+    .skill h3 { font-size: 1rem; margin-bottom: 14px; }
+    .legend { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
+    /* Experience */
+    .job { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding: 20px 0; border-top: 1px solid var(--line); }
+    .job:last-child { border-bottom: 1px solid var(--line); }
+    .when { color: var(--muted); font-size: .9rem; }
+    .when b { display: block; color: var(--text); font-weight: 500; }
+    .job h3 { font-family: var(--head); font-weight: 600; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .role { color: var(--ink); margin: 2px 0 12px; }
+    .promo { display: inline-block; font-size: .8rem; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+    .job ul { list-style: none; }
+    .job li { position: relative; padding-left: 18px; margin-bottom: 8px; color: var(--ink); font-size: .96rem; }
+    .job li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+    .job strong { color: var(--text); font-weight: 600; }
+
+    /* Projects */
+    .project { display: flex; flex-direction: column; }
+    .project p { flex: 1; }
+    .project .tags { margin: 16px 0 14px; }
+    .project .foot { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .project .foot a { color: var(--text); font-weight: 500; }
+    .project.soon { border-style: dashed; background: transparent; }
+    .subhead { font-family: var(--head); font-weight: 600; font-size: 1.15rem; margin: 20px 0 12px; color: var(--ink); }
+
+    /* Education */
+    .edu { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .edu .m { color: var(--muted); font-size: .92rem; }
+    .cert-line { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+    .cert-line b { color: var(--text); font-weight: 500; }
+
+    /* Contact */
+    .contact-sub { color: var(--muted); margin: -14px 0 22px; }
+    .contact-sub a { color: var(--text); border-bottom: 1px solid var(--line); }
+    .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: .85rem; color: var(--ink); }
+    .field label small { color: var(--muted); }
+    .field input, .field textarea {
+      font: 16px var(--body); color: var(--text); background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 12px 14px; min-height: 46px; transition: border-color .2s;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--text); }
+    .btn.wa { background: #25d366; border-color: #25d366; color: #052e14; font-weight: 600; }
+    #form-status { margin-top: 12px; font-size: .9rem; min-height: 1.4em; color: var(--ink); }
+    #form-status.err { color: #f87171; }
+
+    /* Logo marquee */
+    .marquee { display: flex; overflow: hidden; gap: 0; margin: 0 0 18px; padding: 6px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee:hover .track { animation-play-state: paused; }
+    .track { display: flex; flex: none; gap: 12px; padding-right: 12px; list-style: none; animation: scroll 38s linear infinite; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    .logo { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); white-space: nowrap; transition: color .2s, border-color .2s; }
+    .logo svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+    .logo span { font-size: .92rem; font-weight: 500; }
+    .logo .aws { font-family: var(--head); font-weight: 700; font-size: 1.05rem; letter-spacing: -.02em; line-height: 26px; }
+    .logo:hover { color: var(--brand, var(--text)); border-color: var(--brand, var(--muted)); }
+    .logo:hover span { color: var(--text); }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; border: 1px solid var(--line); border-radius: 22px; padding: 28px; background: var(--surface); }
+    .contact h2 { margin-bottom: 8px; }
+    .contact .m { color: var(--muted); font-size: .92rem; }
+    .reach { position: relative; margin: 26px 0 12px; font-family: var(--head); font-weight: 600; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 10px; }
+    .squiggle { width: 64px; height: 40px; color: var(--muted); transform: rotate(38deg) translate(4px, 10px); flex: none; }
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .soc { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); transition: transform .2s, background .2s, color .2s, border-color .2s; }
+    .soc svg { width: 22px; height: 22px; fill: currentColor; }
+    .soc:hover { transform: translateY(-3px) rotate(-4deg); background: var(--pill); color: var(--pill-ink); border-color: var(--pill); }
+    .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: .85rem; color: var(--ink); }
+    .field input, .field textarea { font: 16px var(--body); color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; min-height: 44px; transition: border-color .2s; }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--text); }
+    .btn.wa { background: #25d366; border-color: #25d366; color: #052e14; font-weight: 600; }
+    #form-status { margin-top: 10px; font-size: .88rem; min-height: 1.3em; color: var(--ink); }
+    #form-status.err { color: #f87171; }
+
+    footer { margin-top: 24px; padding: 28px 24px 30px; text-align: center; background: #000; color: #9b9ba3; font-size: .85rem; border-top: 1px solid var(--line); }
+    :root[data-theme="light"] footer { background: #111113; }
+
+    .to-top {
+      position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 46px; height: 46px; border-radius: 50%;
+      border: 0; background: var(--pill); color: var(--pill-ink); cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s, transform .25s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .to-top svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* Entrance + reveal */
+    .rise { opacity: 0; transform: translateY(18px); filter: blur(6px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--d, 0) * 110ms); }
+    @keyframes rise { to { opacity: 1; transform: none; filter: none; } }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .photo-card { max-width: 340px; justify-self: start; aspect-ratio: 4 / 4.6; }
+      .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 640px) {
+      header { justify-content: stretch; }
+      .navpill { width: 100%; justify-content: space-between; position: relative; }
+      .menu-btn { display: grid; margin-left: auto; }
+      .navlinks {
+        display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 2px;
+        padding: 8px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0,0,0,.3);
+      }
+      .navlinks.open { display: flex; }
+      .navlinks a { padding: 12px 14px; border-radius: 12px; font-size: .95rem; }
+      .grid2, .grid3, .row { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 24px; }
+      section { padding: 24px 0; }
+    }
+    @media (max-width: 800px) {
+      .contact { grid-template-columns: 1fr; padding: 22px; }
+    }
+    @media (max-width: 480px) {
+      .row2 { grid-template-columns: 1fr; }
+      .soc { width: 46px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track { animation: none; }
+      .marquee { flex-wrap: wrap; -webkit-mask-image: none; mask-image: none; }
+      .track[aria-hidden] { display: none; }
+      .track { flex-wrap: wrap; flex: 1 1 100%; }
+      html { scroll-behavior: auto; }
+      .rise, .reveal { opacity: 1; transform: none; filter: none; animation: none; transition: none; }
+      .status i { animation: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-java" viewBox="0 0 24 24"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></symbol><symbol id="i-springboot" viewBox="0 0 24 24"><path d="m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z"/></symbol><symbol id="i-python" viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></symbol><symbol id="i-apachespark" viewBox="0 0 24 24"><path d="M10.812 0c-.425.013-.845.215-1.196.605a3.593 3.593 0 00-.493.722c-.355.667-.425 1.415-.556 2.143a551.9 551.9 0 00-.726 4.087c-.027.16-.096.227-.244.273C5.83 8.386 4.06 8.94 2.3 9.514c-.387.125-.773.289-1.114.506-1.042.665-1.196 1.753-.415 2.71.346.422.79.715 1.284.936 1.1.49 2.202.976 3.3 1.47.019.01.036.013.053.019h-.004l1.306.535c0 .023.002.045 0 .073-.2 2.03-.39 4.063-.58 6.095-.04.419-.012.831.134 1.23.317.87 1.065 1.148 1.881.701.372-.204.666-.497.937-.818 1.372-1.623 2.746-3.244 4.113-4.872.111-.133.205-.15.363-.098.349.117.697.231 1.045.347h.001c.02.012.045.02.073.03l.142.042c1.248.416 2.68.775 3.929 1.19.4.132.622.164 1.045.098.311-.048.592-.062.828-.236.602-.33.995-.957.988-1.682-.005-.427-.154-.813-.35-1.186-.82-1.556-1.637-3.113-2.461-4.666-.078-.148-.076-.243.037-.375 1.381-1.615 2.756-3.236 4.133-4.855.272-.32.513-.658.653-1.058.308-.878-.09-1.57-1-1.741a2.783 2.783 0 00-1.235.069c-1.974.521-3.947 1.041-5.918 1.57-.175.047-.26.015-.355-.144a353.08 353.08 0 00-2.421-4.018 4.61 4.61 0 00-.652-.849c-.371-.37-.802-.549-1.227-.536zm.172 3.703a.592.592 0 01.189.211c.87 1.446 1.742 2.89 2.609 4.338.07.118.135.16.277.121 1.525-.41 3.052-.813 4.579-1.217.367-.098.735-.193 1.103-.289a.399.399 0 01-.1.2c-1.259 1.48-2.516 2.962-3.779 4.438-.11.13-.12.22-.04.37.937 1.803 1.768 3.309 2.498 4.76l-3.696-1.019c-.538-.18-1.077-.358-1.615-.539-.163-.055-.25-.03-.36.1-1.248 1.488-2.504 2.97-3.759 4.454a.398.398 0 01-.18.132c.035-.378.068-.757.104-1.136.149-1.572.297-3.144.451-4.716-.03-.318.117-.405-.322-.545-1.493-.593-3.346-1.321-4.816-1.905a.595.595 0 01.24-.134c1.797-.57 3.595-1.14 5.394-1.705.127-.04.199-.092.211-.233.013-.148.05-.294.076-.441.241-1.363.483-2.726.726-4.088.068-.386.14-.771.21-1.157z"/></symbol><symbol id="i-kafka" viewBox="0 0 24 24"><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></symbol><symbol id="i-docker" viewBox="0 0 24 24"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></symbol><symbol id="i-mysql" viewBox="0 0 24 24"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></symbol><symbol id="i-postgresql" viewBox="0 0 24 24"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></symbol><symbol id="i-hibernate" viewBox="0 0 24 24"><path d="M5.365 0L9.98 7.994h8.95L14.31 0H5.366zm-.431.248L.46 7.994l4.613 8.008L9.55 8.24 4.934.248zm13.992 7.75l-4.475 7.76 4.617 7.992 4.471-7.744-4.613-8.008zm-4.905 8.006l-8.95.002L9.688 24h8.946l-4.615-7.994.001-.002Z"/></symbol><symbol id="i-fastapi" viewBox="0 0 24 24"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></symbol><symbol id="i-neo4j" viewBox="0 0 24 24"><path d="M9.629 13.227c-.593 0-1.139.2-1.58.533l-2.892-1.976a2.61 2.61 0 0 0 .101-.711 2.633 2.633 0 0 0-2.629-2.629A2.632 2.632 0 0 0 0 11.073a2.632 2.632 0 0 0 2.629 2.629c.593 0 1.139-.2 1.579-.533L7.1 15.145c-.063.226-.1.465-.1.711 0 .247.037.484.1.711l-2.892 1.976a2.608 2.608 0 0 0-1.579-.533A2.632 2.632 0 0 0 0 20.639a2.632 2.632 0 0 0 2.629 2.629 2.632 2.632 0 0 0 2.629-2.629c0-.247-.037-.485-.101-.711l2.892-1.976c.441.333.987.533 1.58.533a2.633 2.633 0 0 0 2.629-2.629c0-1.45-1.18-2.629-2.629-2.629ZM16.112.732c-4.72 0-7.888 2.748-7.888 8.082v3.802a3.525 3.525 0 0 1 3.071.008v-3.81c0-3.459 1.907-5.237 4.817-5.237s4.817 1.778 4.817 5.237v8.309H24V8.814C24 3.448 20.832.732 16.112.732Z"/></symbol><symbol id="i-gitlabci" viewBox="0 0 24 24"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></symbol><symbol id="i-git" viewBox="0 0 24 24"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></symbol><symbol id="i-maven" viewBox="0 0 24 24"><path d="M4.237.001c-.312-.013-.665.072-.828.457-.158.374-.283 1.188-.34 2.276l1.223.591c-.02-.737.007-1.43.076-2.066-.026.299-.056.96.006 2.039.019.342.049.725.088 1.15.002.024.002.047.007.069a45.485 45.485 0 0 0 .309 2.412c.057.368.126.752.195 1.16l-.01.01c.014.01.015.018.014.023l.03.16c.03.162.06.328.093.494l.108.553.056.289a61.72 61.72 0 0 0 .457 2.068c.09.382.186.78.287 1.186.098.386.199.783.309 1.193.096.362.199.735.303 1.117.003.018.012.036.015.055a145.826 145.826 0 0 0 .34 1.185l.049.174c.078.261.158.533.242.805a4.2 4.2 0 0 1-.293-.135l-.19-.654c-.02-.077-.042-.148-.062-.225l-.002-.004-.004-.002c-.087-.3-.17-.607-.257-.916-.023-.087-.044-.173-.069-.263l-.314-1.178c-.1-.381-.194-.765-.29-1.154-.094-.39-.185-.78-.277-1.172-.093-.401-.181-.8-.265-1.203-.085-.396-.161-.798-.24-1.193a50.315 50.315 0 0 1-.211-1.17c-.004-.013-.006-.03-.01-.041l.004-.002c-.057-.386-.116-.77-.174-1.15a60.905 60.905 0 0 1-.154-1.204 27.447 27.447 0 0 1-.172-2.41l-1.22-.59c-.004.074-.01.15-.013.23-.012.294-.02.605-.023.93a45.3 45.3 0 0 0 .006 1.157c.009.37.025.755.045 1.148.02.336.042.675.07 1.022l.002.039.006.004c.003.023.007.05.006.076.033.368.064.739.107 1.115a34.493 34.493 0 0 0 .303 2.125c.01.064.024.131.035.195a23.418 23.418 0 0 0 .547 2.32c.07.237.14.464.21.68.063.182.13.365.194.545.155.422.327.832.512 1.232l.006.004a.318.318 0 0 0 .02.05c.225.485.475.95.755 1.395.01.013.02.033.03.047-.455-.183-1.259-.098-1.253-.097.83.288 1.557.64 2.016 1.175-.183.2-.523.352-.953.477.594.064.924-.039 1.045-.092-.31.26-.483.732-.635 1.24.35-.57.696-.949 1.033-1.094.078.258.162.524.244.788A147.532 147.532 0 0 0 5.157 24a.56.56 0 0 0 .43-.312c.13-.282.83-1.775 1.908-3.875.413 1.303.88 2.679 1.386 4.109a.494.494 0 0 0 .076-.465 103.735 103.735 0 0 1-1.308-3.945c.154-.299.316-.612.484-.932.125.04.255.094.389.155.203.186.352.491.482.84a1.515 1.515 0 0 0-.334-1.098c1.335.258 2.547.09 3.287-.81a3.97 3.97 0 0 0 .192-.258c-.325.304-.682.404-1.313.273.996-.281 1.523-.617 2.035-1.22.12-.145.244-.303.371-.48-.943.722-1.927.822-2.9.493l-.045-.018c.914.02 2.203-.474 3.092-1.189.41-.33.796-.73 1.17-1.21.28-.359.55-.76.82-1.216.234-.393.468-.824.7-1.293a2.83 2.83 0 0 1-.74.137l-.144.008c-.048.002-.093 0-.146.002.885-.198 1.5-.74 1.994-1.447-.24.117-.628.262-1.07.297-.058.006-.12.006-.182.006-.013-.002-.028 0-.047-.002.306-.078.574-.178.81-.309a3.363 3.363 0 0 0 .358-.236c.044-.037.088-.07.13-.106.099-.086.193-.18.28-.287.028-.034.056-.063.08-.098.036-.05.073-.098.104-.146a8.388 8.388 0 0 0 .51-.828c.015-.031.032-.057.046-.088.04-.084.08-.16.11-.227.042-.099.074-.179.092-.238a.515.515 0 0 1-.108.051c-.273.112-.727.187-1.086.201-.004 0-.008 0-.013.004h-.067c.72-.214 1.067-.45 1.422-.818a13.883 13.883 0 0 0 1.154-1.428c.264-.37.505-.738.692-1.072a6.5 6.5 0 0 0 .298-.592c.066-.157.122-.305.172-.45-.466.01-.986.011-1.48 0 .495.01 1.015.007 1.484-.005.5-1.485.063-2.262.063-2.262s-.526-1.212-1.4-.851c-.426.175-1.172.73-2.083 1.56l.514 1.45a17.561 17.561 0 0 1 1.703-1.602c-.257.22-.807.726-1.615 1.644-.256.29-.537.624-.844.997-.017.02-.035.038-.047.06a51.435 51.435 0 0 0-1.666 2.187c-.248.34-.498.704-.765 1.088h-.016c.002.02-.004.028-.01.032l-.101.152c-.104.155-.213.31-.318.47l-.352.534c-.061.09-.124.181-.186.277-.184.282-.367.573-.558.873a97.351 97.351 0 0 0-1.428 2.338 96.866 96.866 0 0 0-1.341 2.343c-.012.017-.02.04-.034.057a197.256 197.256 0 0 0-.668 1.223l-.097.181c-.17.318-.346.642-.52.979 0 .004-.005.008-.006.013-.026.048-.05.093-.072.141-.117.222-.218.424-.45.87a1.352 1.352 0 0 0-.233-.182l.345-.65c.047-.089.096-.177.143-.27l.04-.077.546-1.001.13-.233v-.006l-.001-.006c.169-.31.345-.62.52-.94.051-.087.102-.173.153-.265.224-.395.454-.794.684-1.197a91.685 91.685 0 0 1 2.135-3.504c.247-.386.503-.77.754-1.152.092-.138.182-.272.279-.41a72.9 72.9 0 0 1 .48-.701c.007-.012.019-.024.026-.037h.006c.26-.356.517-.713.773-1.065.278-.373.554-.735.83-1.09a31.075 31.075 0 0 1 1.777-2.075l-.515-1.446c-.06.057-.126.116-.192.178a32.37 32.37 0 0 0-.758.729c-.295.294-.597.606-.912.935a46.032 46.032 0 0 0-1.632 1.838l-.03.033.002.008c-.017.02-.033.044-.054.064-.266.323-.538.649-.801.985a39.105 39.105 0 0 0-1.445 1.95c-.043.06-.085.126-.127.186a26.458 26.458 0 0 0-1.403 2.303c-.13.247-.256.485-.37.715-.096.195-.187.395-.278.591-.21.463-.398.93-.566 1.399l.002.006a.36.36 0 0 0-.026.058c-.108.303-.203.608-.29.914-.14.174-.302.325-.483.46a3.505 3.505 0 0 0-.131-.153 5.148 5.148 0 0 0 .824-2.211 6.4 6.4 0 0 0-.016-1.488c-.046-.4-.126-.82-.238-1.274-.097-.393-.217-.81-.363-1.248-.091.185-.22.367-.379.545l-.086.094c-.029.032-.06.06-.092.094.434-.674.486-1.397.358-2.148a2.722 2.722 0 0 1-.49.85c-.033.038-.072.077-.11.116-.01.007-.019.018-.033.028.144-.24.25-.467.318-.698a1.29 1.29 0 0 0 .04-.146 2.85 2.85 0 0 0 .038-.225l.018-.146a2.11 2.11 0 0 0-.002-.354c-.003-.04-.004-.076-.01-.113-.01-.055-.016-.105-.027-.154a7.416 7.416 0 0 0-.193-.84c-.01-.028-.015-.056-.026-.084-.027-.079-.048-.149-.072-.209a2.1 2.1 0 0 0-.09-.209.455.455 0 0 1-.035.1c-.102.24-.34.57-.557.8-.003.003-.007.005-.007.01l-.04.043c.318-.58.39-.946.385-1.398a12.274 12.274 0 0 0-.16-1.615 10.68 10.68 0 0 0-.232-1.104 5.853 5.853 0 0 0-.18-.558 6.337 6.337 0 0 0-.172-.391 26.18 26.18 0 0 0 .002-.004C5.576.341 4.82.124 4.82.124s-.27-.11-.582-.123zm3.38 15.783l.032.082v.002c-.06.033-.116.067-.178.097-.012.004-.024.012-.039.018a2.41 2.41 0 0 0 .186-.2zm-.603 1.626c.13.136.25.242.354.32l.07.227a1.866 1.866 0 0 0-.246.053l-.03-.098c-.024-.084-.048-.17-.076-.257l-.021-.073zm.26.875a2.34 2.34 0 0 1 .271.01l.07.229a.778.778 0 0 1 .247-.004l-.326.627a127.643 127.643 0 0 1-.262-.862z"/></symbol><symbol id="i-junit5" viewBox="0 0 24 24"><path d="M11.886 9.769c1.647 0 2.95.436 3.912 1.307.961.872 1.442 2.06 1.442 3.566 0 1.744-.548 3.107-1.643 4.09-1.088.977-2.638 1.465-4.65 1.465-1.826 0-3.26-.294-4.303-.883v-2.38a7.89 7.89 0 002.079.793c.782.186 1.509.28 2.18.28 1.184 0 2.086-.265 2.704-.794.619-.53.928-1.304.928-2.325 0-1.952-1.245-2.929-3.733-2.929-.35 0-.783.038-1.297.112-.514.067-.965.145-1.352.235l-1.174-.693.626-7.98H16.1v2.335H9.919l-.37 4.046c.262-.044.578-.096.95-.156.38-.06.843-.09 1.387-.09zM12 0C5.373 0 0 5.373 0 12a11.998 11.998 0 006.65 10.738v-3.675h.138c.01.004 4.86 2.466 8.021 0 3.163-2.468 1.62-5.785 1.08-6.557-.54-.771-3.317-2.083-5.708-1.851-2.391.231-2.391.308-2.391.308l.617-7.096 7.687-.074V.744A12 12 0 0011.999 0zm4.095.744V3.793l-7.688.074-.617 7.096s0-.077 2.391-.308c2.392-.232 5.169 1.08 5.708 1.851.54.772 2.083 4.089-1.08 6.557-3.16 2.467-8.013.004-8.02 0h-.14v3.675A12 12 0 0012 24c6.628 0 12-5.373 12-12A12.007 12.007 0 0016.35.83c-.085-.03-.17-.059-.255-.086zM6.299 22.556z"/></symbol><symbol id="i-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol><symbol id="s-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><symbol id="s-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="s-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol><symbol id="s-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="s-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></symbol></svg>
+  <canvas id="pixels" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header>
+    <nav class="navpill" aria-label="Main">
+      <a href="#top" class="ag-logo" aria-label="Avadhesh Gupta, back to start">AG</a>
+      <ul class="navlinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="icon-btn theme-btn" id="theme-btn" aria-label="Switch between light and dark mode" title="Light / dark">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1 3h-2l1-3zm0 20-1-3h2l-1 3zM2 12l3-1v2l-3-1zm20 0-3 1v-2l3 1zM4.9 4.9l2.8 1.4-1.4 1.4-1.4-2.8zm14.2 14.2-2.8-1.4 1.4-1.4 1.4 2.8zM4.9 19.1l1.4-2.8 1.4 1.4-2.8 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4 2.8-1.4z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg>
+      </button>
+      <a class="pill-mail" href="mailto:guptaavadhesh3@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Email</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status rise" style="--d:0"><i></i>Open to Full Stack, Tech Lead &amp; AI roles</div>
+          <p class="hello rise" style="--d:1">Hi, I'm Avadhesh Gupta</p>
+          <h1 class="rise" style="--d:2">I'm a
+            <span class="rotator" id="rotator">
+              <span class="on">Full Stack Engineer.</span>
+              <span>future Tech Lead.</span>
+              <span>AI Engineer.</span>
+            </span>
+          </h1>
+          <p class="sub rise" style="--d:3">Backend depth, product mindset. I build the pipelines that make engineering faster.</p>
+          <div class="cta rise" style="--d:4">
+            <a class="btn solid" href="https://www.linkedin.com/in/avadhesh-gupta/" target="_blank" rel="noopener">LinkedIn <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn" href="https://github.com/AvadheshGupta" target="_blank" rel="noopener">GitHub <svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn" href="resume.pdf" download="Avadhesh_Gupta_Resume.pdf">Download resume <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></a>
+          </div>
+          <div class="meta rise" style="--d:5">
+            <span>7+ years experience</span>
+            <span>Java · Spring Boot · Spark · AWS</span>
+            <span>Mumbai, Maharashtra, India</span>
+            <span>Remote or hybrid · Immediate joiner</span>
+          </div>
+        </div>
+
+        <div class="photo-card rise" style="--d:3">
+          <img src="profile.jpg" alt="Avadhesh Gupta smiling in a white jacket by a waterfall in the hills at dusk" width="640" height="800" />
+          <div class="tagline">
+            <div><b>Download my resume</b><small>Experience, skills and education</small></div>
+            <a href="resume.pdf" download="Avadhesh_Gupta_Resume.pdf" aria-label="Download resume"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container reveal">
+        <p class="label">About me</p>
+        <h2>Backend engineer, building toward leadership and AI.</h2>
+        <p class="lead">7 years of building Java and Spring Boot systems, from tax platforms to large-scale map pipelines on Apache Spark and AWS at HERE Technologies. I like making systems faster, cheaper and easier to work with, and I'm now adding React to ship features end to end.</p>
+      </div>
+    </section>
+
+    <!-- DIRECTION -->
+    <section id="direction">
+      <div class="container reveal">
+        <p class="label">Where I'm heading</p>
+        <div class="grid2">
+          <div class="card"><h3>Tech Lead</h3><p>Leading a team on architecture, code quality and delivery, while mentoring engineers and keeping systems reliable and cost-efficient.</p></div>
+          <div class="card"><h3>AI engineering</h3><p>Building AI products on solid backends: LLM tools, MCP servers and retrieval over vector and graph data.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container reveal">
+        <p class="label">Toolkit</p>
+        <h2>Technical skills.</h2>
+        <div class="marquee" aria-label="Main technologies">
+          <ul class="track"><li class="logo"><svg viewBox="0 0 24 24"><use href="#i-java"/></svg><span>Java</span></li><li class="logo" style="--brand:#6DB33F"><svg viewBox="0 0 24 24"><use href="#i-springboot"/></svg><span>Spring Boot</span></li><li class="logo" style="--brand:#3776AB"><svg viewBox="0 0 24 24"><use href="#i-python"/></svg><span>Python</span></li><li class="logo" style="--brand:#E25A1C"><svg viewBox="0 0 24 24"><use href="#i-apachespark"/></svg><span>Apache Spark</span></li><li class="logo"><svg viewBox="0 0 24 24"><use href="#i-kafka"/></svg><span>Kafka</span></li><li class="logo" style="--brand:#FF9900"><span class="aws">aws</span><span>AWS</span></li><li class="logo" style="--brand:#6172FF"><svg viewBox="0 0 24 24"><use href="#i-docker"/></svg><span>Docker</span></li><li class="logo" style="--brand:#4479A1"><svg viewBox="0 0 24 24"><use href="#i-mysql"/></svg><span>MySQL</span></li><li class="logo" style="--brand:#4169E1"><svg viewBox="0 0 24 24"><use href="#i-postgresql"/></svg><span>PostgreSQL</span></li><li class="logo" style="--brand:#59666C"><svg viewBox="0 0 24 24"><use href="#i-hibernate"/></svg><span>Hibernate</span></li><li class="logo" style="--brand:#009688"><svg viewBox="0 0 24 24"><use href="#i-fastapi"/></svg><span>FastAPI</span></li><li class="logo" style="--brand:#4581C3"><svg viewBox="0 0 24 24"><use href="#i-neo4j"/></svg><span>Neo4j</span></li><li class="logo" style="--brand:#FC6D26"><svg viewBox="0 0 24 24"><use href="#i-gitlabci"/></svg><span>GitLab CI</span></li><li class="logo" style="--brand:#F03C2E"><svg viewBox="0 0 24 24"><use href="#i-git"/></svg><span>Git</span></li><li class="logo" style="--brand:#C71A36"><svg viewBox="0 0 24 24"><use href="#i-maven"/></svg><span>Maven</span></li><li class="logo" style="--brand:#25A162"><svg viewBox="0 0 24 24"><use href="#i-junit5"/></svg><span>JUnit 5</span></li><li class="logo" style="--brand:#61DAFB"><svg viewBox="0 0 24 24"><use href="#i-react"/></svg><span>React</span></li></ul>
+          <ul class="track" aria-hidden="true"><li class="logo"><svg viewBox="0 0 24 24"><use href="#i-java"/></svg><span>Java</span></li><li class="logo" style="--brand:#6DB33F"><svg viewBox="0 0 24 24"><use href="#i-springboot"/></svg><span>Spring Boot</span></li><li class="logo" style="--brand:#3776AB"><svg viewBox="0 0 24 24"><use href="#i-python"/></svg><span>Python</span></li><li class="logo" style="--brand:#E25A1C"><svg viewBox="0 0 24 24"><use href="#i-apachespark"/></svg><span>Apache Spark</span></li><li class="logo"><svg viewBox="0 0 24 24"><use href="#i-kafka"/></svg><span>Kafka</span></li><li class="logo" style="--brand:#FF9900"><span class="aws">aws</span><span>AWS</span></li><li class="logo" style="--brand:#6172FF"><svg viewBox="0 0 24 24"><use href="#i-docker"/></svg><span>Docker</span></li><li class="logo" style="--brand:#4479A1"><svg viewBox="0 0 24 24"><use href="#i-mysql"/></svg><span>MySQL</span></li><li class="logo" style="--brand:#4169E1"><svg viewBox="0 0 24 24"><use href="#i-postgresql"/></svg><span>PostgreSQL</span></li><li class="logo" style="--brand:#59666C"><svg viewBox="0 0 24 24"><use href="#i-hibernate"/></svg><span>Hibernate</span></li><li class="logo" style="--brand:#009688"><svg viewBox="0 0 24 24"><use href="#i-fastapi"/></svg><span>FastAPI</span></li><li class="logo" style="--brand:#4581C3"><svg viewBox="0 0 24 24"><use href="#i-neo4j"/></svg><span>Neo4j</span></li><li class="logo" style="--brand:#FC6D26"><svg viewBox="0 0 24 24"><use href="#i-gitlabci"/></svg><span>GitLab CI</span></li><li class="logo" style="--brand:#F03C2E"><svg viewBox="0 0 24 24"><use href="#i-git"/></svg><span>Git</span></li><li class="logo" style="--brand:#C71A36"><svg viewBox="0 0 24 24"><use href="#i-maven"/></svg><span>Maven</span></li><li class="logo" style="--brand:#25A162"><svg viewBox="0 0 24 24"><use href="#i-junit5"/></svg><span>JUnit 5</span></li><li class="logo" style="--brand:#61DAFB"><svg viewBox="0 0 24 24"><use href="#i-react"/></svg><span>React</span></li></ul>
+        </div>
+        <div class="grid3">
+          <div class="card skill"><h3>Languages</h3><div class="tags"><span class="tag">Java 17</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag learning">JavaScript</span><span class="tag learning">TypeScript</span></div></div>
+          <div class="card skill"><h3>Backend</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">Hibernate</span><span class="tag">FastAPI</span></div></div>
+          <div class="card skill"><h3>Frontend</h3><div class="tags"><span class="tag learning">React</span><span class="tag">HTML &amp; CSS</span></div></div>
+          <div class="card skill"><h3>Data, messaging &amp; AI</h3><div class="tags"><span class="tag">Apache Spark</span><span class="tag">Apache Kafka</span><span class="tag">MCP servers</span><span class="tag">Qdrant</span><span class="tag">Neo4j</span></div></div>
+          <div class="card skill"><h3>Cloud, DevOps &amp; databases</h3><div class="tags"><span class="tag">AWS EMR, EC2, RDS</span><span class="tag">Docker</span><span class="tag">GitLab CI/CD</span><span class="tag">Maven</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span></div></div>
+          <div class="card skill"><h3>Quality &amp; fundamentals</h3><div class="tags"><span class="tag">JUnit 5</span><span class="tag">Mockito</span><span class="tag">Concurrency</span><span class="tag">Data structures &amp; algorithms</span><span class="tag">Design patterns</span></div></div>
+        </div>
+        <p class="legend">Dashed outline = currently learning</p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container reveal">
+        <p class="label">Experience</p>
+        <h2>What I built and the difference it made.</h2>
+
+        <div class="job">
+          <div class="when"><b>May 2022 – Present</b>Mumbai</div>
+          <div>
+            <h3>HERE Technologies</h3>
+            <div class="role">Senior Software Engineer</div>
+            <span class="promo">Promoted from Software Engineer II · April 2024</span>
+            <ul>
+              <li>Built incremental map processing in Java 17 and Apache Spark on AWS EMR. A configurable "significant diff" step means downstream systems process only the map features that changed, not the whole dataset.</li>
+              <li>Reduced EMR costs by about <strong>30%</strong> by re-architecting clusters around Spot task nodes, gp3 storage and a single On-Demand core node.</li>
+              <li>Made pipeline runs <strong>~40% faster</strong> with a GitLab CI flow that submits Spark jobs straight to EMR.</li>
+              <li>Improved HD map quality using graph cycle detection on lane-group references, and smarter map matching that flags ~25% of uncertain matches for review instead of silently dropping them.</li>
+              <li>Helped build an AI-ready MCP server in Python and FastAPI so other teams can query map data through Neo4j and Qdrant.</li>
+              <li>Earlier, as Software Engineer II, built evaluation tools for HD map content and validated routing, lane and road-icon features for automotive customers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when"><b>Nov 2021 – Apr 2022</b>Pune</div>
+          <div>
+            <h3>Infosys</h3>
+            <div class="role">Senior System Engineer</div>
+            <ul>
+              <li>Enhanced a tax-domain enterprise application in Core Java, SOAP services and Spring Batch, shipping features on schedule in an Agile team.</li>
+              <li>Worked with business analysts on requirements and impact analysis, deployed on Apache Tomcat and took part in code reviews.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when"><b>Nov 2019 – Nov 2021</b>Mumbai</div>
+          <div>
+            <h3>Taxosmart LLP</h3>
+            <div class="role">Software Developer</div>
+            <ul>
+              <li>Built Spring Boot microservices and REST APIs for GST filing, TDS, returns and reconciliation, integrated with the government GSTN platform.</li>
+              <li>Delivered web modules with Spring MVC and Hibernate, working across the stack from database to UI.</li>
+              <li>Automated bulk PAN verification and Form 26AS reconciliation with Selenium, cutting manual effort by <strong>~80%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container reveal">
+        <p class="label">Education</p>
+        <h2>Education &amp; certifications.</h2>
+        <div class="card edu">
+          <div>
+            <h3>Bachelor of Engineering, Computer Science</h3>
+            <div class="m">University of Mumbai · CGPA 7.20 / 10</div>
+          </div>
+          <div class="m">2015 – 2019</div>
+        </div>
+        <p class="cert-line"><b>Certifications:</b> Functional Programming with Java · Advanced Java Development · Complete Java SE Development · Agile Software Development</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact">
+          <div class="contact-left">
+            <p class="label">Contact me</p>
+            <h2>Let's connect.</h2>
+            <p class="m">Mumbai, Maharashtra, India · Remote or hybrid · Immediate joiner</p>
+            <p class="reach">Or reach me on my socials
+              <svg class="squiggle" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 20C18 56 52 58 50 38 48 22 26 26 32 42 40 62 80 56 106 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M93 37l13-3-4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </p>
+            <div class="socials">
+              <a class="soc" href="https://github.com/AvadheshGupta" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><use href="#s-github"/></svg></a>
+              <a class="soc" href="https://www.linkedin.com/in/avadhesh-gupta/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#s-linkedin"/></svg></a>
+              <a class="soc" href="https://www.instagram.com/avadhesh_gupta/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><use href="#s-instagram"/></svg></a>
+              <a class="soc" href="https://wa.me/919022440190?text=Hi%20Avadhesh%2C%20I%20found%20you%20through%20your%20portfolio." target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><use href="#s-whatsapp"/></svg></a>
+              <a class="soc" href="mailto:guptaavadhesh3@gmail.com" aria-label="Email" title="guptaavadhesh3@gmail.com"><svg viewBox="0 0 24 24"><use href="#s-gmail"/></svg></a>
+            </div>
+          </div>
+          <form id="contact-form" class="cform" novalidate>
+            <div class="row2">
+              <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required /></div>
+              <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required /></div>
+            </div>
+            <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" required></textarea></div>
+            <div class="cta">
+              <button class="btn wa" type="submit" data-via="whatsapp"><svg viewBox="0 0 24 24"><use href="#s-whatsapp"/></svg>Send on WhatsApp</button>
+              <button class="btn" type="submit" data-via="email">Send by email</button>
+            </div>
+            <div id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2027 Avadhesh Gupta. All rights reserved.</p>
+  </footer>
+
+  <button class="to-top" id="to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>
+  </button>
+
+  <script>
+  {
+    const MY_EMAIL = 'guptaavadhesh3@gmail.com';
+    const WHATSAPP = '919022440190'; // country code + number, no + or spaces
+    const root = document.documentElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Theme switch
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // Back to top
+    const toTop = document.getElementById('to-top');
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+    // Active nav link + back-to-top visibility
+    const navLinks = [...document.querySelectorAll('.navlinks a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const onScroll = () => {
+      toTop.classList.toggle('show', window.scrollY > 600);
+      let cur = -1;
+      sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+      navLinks.forEach((a, i) => a.classList.toggle('active', i === cur));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const linkList = document.querySelector('.navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = linkList.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.forEach(a => a.addEventListener('click', () => { linkList.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Rotating role in the headline
+    const words = [...document.querySelectorAll('#rotator span')];
+    if (!reduce && words.length > 1) {
+      let w = 0;
+      setInterval(() => {
+        const prev = words[w];
+        prev.classList.remove('on'); prev.classList.add('off');
+        setTimeout(() => prev.classList.remove('off'), 650);
+        w = (w + 1) % words.length;
+        words[w].classList.add('on');
+      }, 2600);
+    }
+
+    // Cursor spotlight on cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Flickering pixel grid background
+    const cv = document.getElementById('pixels');
+    const ctx = cv.getContext('2d');
+    const CELL = 22, GAP = 4;
+    let cols = 0, rows = 0, cells = [];
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(innerWidth / CELL); rows = Math.ceil(innerHeight / CELL);
+      cells = Array.from({ length: cols * rows }, () => Math.random() < 0.18 ? Math.random() * 0.06 : 0);
+      draw();
+    };
+    const rgb = () => getComputedStyle(root).getPropertyValue('--pixel').trim();
+    let color = rgb();
+    const draw = () => {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < cells.length; i++) {
+        const a = cells[i];
+        if (a <= 0) continue;
+        ctx.fillStyle = `rgba(${color}, ${a})`;
+        ctx.fillRect((i % cols) * CELL, Math.floor(i / cols) * CELL, CELL - GAP, CELL - GAP);
+      }
+    };
+    const flicker = () => {
+      for (let k = 0; k < Math.max(8, cells.length * 0.01); k++) {
+        const i = (Math.random() * cells.length) | 0;
+        cells[i] = Math.random() < 0.5 ? 0 : Math.random() * (Math.random() < 0.08 ? 0.16 : 0.06);
+      }
+      draw();
+    };
+    new MutationObserver(() => { color = rgb(); draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    window.addEventListener('resize', resize);
+    resize();
+    if (!reduce) setInterval(flicker, 140);
+
+    // Contact form: opens WhatsApp or email with the message filled in (free, no sign-up)
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const setStatus = (msg, cls) => { status.textContent = msg; status.className = cls || ''; };
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      if (!form.checkValidity()) { setStatus('Please add your name, a valid email and a message.', 'err'); form.reportValidity(); return; }
+      const d = Object.fromEntries(new FormData(form));
+      const via = ev.submitter && ev.submitter.dataset.via === 'email' ? 'email' : 'whatsapp';
+      const text = ['Hi Avadhesh, I found you through your portfolio.', '', 'Name: ' + d.name, 'Email: ' + d.email, '', d.message].join('\n');
+      if (via === 'whatsapp') {
+        window.open('https://wa.me/919022440190?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        setStatus('WhatsApp is opening with your message. Just press send.');
+      } else {
+        window.location.href = 'mailto:guptaavadhesh3@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + d.name) + '&body=' + encodeURIComponent(text);
+        setStatus('Your email app is opening with the message ready.');
+      }
+    });
+  }
+  </script>
+</body>
+</html>
